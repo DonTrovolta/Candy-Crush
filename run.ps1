@@ -18,10 +18,10 @@ if (-not (Test-Path $fxLib)) {
 # Compile
 if (Test-Path bin) { Remove-Item -Recurse -Force bin }
 $sources = Get-ChildItem -Recurse src -Filter *.java | ForEach-Object { $_.FullName }
-javac --module-path $fxLib --add-modules javafx.controls,javafx.fxml -d bin $sources
+javac --module-path $fxLib --add-modules javafx.controls -d bin $sources
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-# Copy resources (FXML, images, CSS) next to the compiled classes
+# Copy resources (images, CSS) next to the compiled classes
 Get-ChildItem -Recurse src -File | Where-Object Extension -ne '.java' | ForEach-Object {
     $dest = Join-Path bin ($_.FullName.Substring((Resolve-Path src).Path.Length + 1))
     New-Item -ItemType Directory -Force (Split-Path $dest) | Out-Null
@@ -29,4 +29,4 @@ Get-ChildItem -Recurse src -File | Where-Object Extension -ne '.java' | ForEach-
 }
 
 # Run
-java --module-path $fxLib --add-modules javafx.controls,javafx.fxml --enable-native-access=javafx.graphics --sun-misc-unsafe-memory-access=allow -cp bin CandyCrushInfinite.Main
+java --module-path $fxLib --add-modules javafx.controls --enable-native-access=javafx.graphics -cp bin candycrush.CandyCrushApp
