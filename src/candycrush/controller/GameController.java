@@ -30,6 +30,12 @@ public class GameController {
         }
     }
 
+    /** Starts a new game and drops any selection. */
+    public void onRestartClicked() {
+        selected = null;
+        model.restart();
+    }
+
     /** The currently selected cell, or null. The view uses this to draw a highlight. */
     public Position getSelected() {
         return selected;

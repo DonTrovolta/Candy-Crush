@@ -30,6 +30,11 @@ public class Board {
         fillWithoutMatches();
     }
 
+    /** Replaces every candy with a fresh board that starts with no matches. */
+    public void reset() {
+        fillWithoutMatches();
+    }
+
     public Candy getCandy(Position p) {
         return grid[p.row()][p.col()];
     }

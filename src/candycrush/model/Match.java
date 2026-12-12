@@ -21,6 +21,11 @@ public class Match {
         return positions;
     }
 
+    /** True if the run goes left to right; false if it goes top to bottom. */
+    public boolean isHorizontal() {
+        return positions.get(0).row() == positions.get(1).row();
+    }
+
     public CandyColor getColor() {
         return color;
     }
